@@ -1,14 +1,138 @@
 @import "tailwindcss";
 
 body {
-  background: #f3f3ea;
-  color: #1b2620;
+  background: #f5f1e9;
+  color: #29221f;
   font-family: system-ui, sans-serif;
   line-height: 1.55;
 }
 
 button:enabled { cursor: pointer; }
-button:focus-visible, a:focus-visible { outline: 2px solid #205541; outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 2px solid #aa5437; outline-offset: 3px; }
+.field-header { background: #29221f; color: #fffaf5; }
+
+.signin-shell {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: clamp(1rem, 5vw, 4rem);
+  background: #e9dfd2;
+}
+
+.signin-spread {
+  display: grid;
+  width: min(100%, 65rem);
+  overflow: hidden;
+  border: 1px solid #aa8b7d;
+  border-radius: 1.1rem;
+  box-shadow: 0 1.5rem 5rem #48251b26;
+}
+
+.signin-cover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 15rem;
+  align-items: end;
+  overflow: hidden;
+  padding: clamp(1.5rem, 5vw, 3.25rem);
+  background: #542f25;
+  background-image: radial-gradient(#f5a48634 1px, transparent 1px);
+  background-size: 12px 12px;
+  color: #fff2e8;
+}
+
+.signin-imprint {
+  position: absolute;
+  z-index: -1;
+  inset: -0.28em -0.16em auto auto;
+  color: #f4a58c59;
+  font-size: clamp(10rem, 32vw, 23rem);
+  line-height: 1;
+  user-select: none;
+}
+
+.signin-panel {
+  align-self: stretch;
+  align-content: center;
+  min-width: 0;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background: #fffaf5;
+}
+
+.signin-input {
+  min-height: 3rem;
+  width: 100%;
+  border: 1px solid #ab9588;
+  border-radius: 0.55rem;
+  background: white;
+  padding-block: 0.6rem;
+  padding-inline-start: 0.85rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.signin-input:focus-visible { outline: 2px solid #aa5437; outline-offset: 2px; }
+
+@media (min-width: 768px) {
+  .signin-spread { grid-template-columns: 1.12fr 1fr; }
+  .signin-cover { min-height: 29rem; }
+}
+
+.journal-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #af5f47;
+  border-radius: 1rem;
+  padding: clamp(1.35rem, 5vw, 3.5rem);
+  background: #efac94;
+  color: #3a231c;
+}
+
+.cover-print {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  width: 46%;
+  place-items: center;
+  border-inline-start: 1px solid #78382044;
+  background: radial-gradient(#78382044 1px, transparent 1.3px) 0 0 / 10px 10px;
+  color: #78382070;
+  font-size: clamp(5rem, 22vw, 16rem);
+  line-height: 1;
+  user-select: none;
+}
+
+.prompt-card {
+  border: 1px solid #c6b9ac;
+  border-radius: 0.75rem;
+  background: #fffaf5;
+  padding: 1rem;
+  text-align: start;
+}
+
+.prompt-card:hover {
+  border-color: #a14c32;
+  background: #fae3d7;
+}
+
+.prompt-mark {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7d5c7;
+  color: #783820;
+}
+
+@media (max-width: 639px) {
+  .cover-print { width: 38%; color: #78382043; }
+  .prompt-card { padding: 0.65rem 0.85rem; }
+  .prompt-mark { float: inline-start; margin: 0.25rem 0.65rem 0 0; }
+}
 
 .markdown > * + * { margin-block-start: 0.9rem; }
 .markdown h1, .markdown h2, .markdown h3, .markdown h4, .markdown h5, .markdown h6 { font-weight: 700; }
@@ -21,3 +145,4 @@ button:focus-visible, a:focus-visible { outline: 2px solid #205541; outline-offs
 .markdown pre { border-radius: 0.75rem; background: #1b2923; color: white; padding: 1rem; overflow-x: auto; }
 .markdown :not(pre) > code { background: #e7ede7; padding: 0.1em 0.25em; border-radius: 0.25rem; }
 .markdown th, .markdown td { border: 1px solid #d6ddd6; padding: 0.4rem 0.6rem; text-align: start; }
+.markdown .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.35rem; }

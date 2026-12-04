@@ -33,3 +33,17 @@ The server-side system prompt defines Fieldnote’s behavior and asks the models
 | AI providers | Gemini and Groq REST APIs, called using server-side `fetch` |
 | Markdown and math | `react-markdown`, `remark-gfm`, `remark-math`, `rehype-katex`, and KaTeX |
 | Tests | Node.js test runner and React server rendering |
+
+## Screenshots
+
+Captured on the deployed Fieldnote site.
+
+| Screenshot | What it shows |
+| --- | --- |
+| [Working chat](docs/screenshots/01-working-chat.jpg) | A Qwen reply with a rendered LaTeX equation and a Markdown table |
+| [Conversation memory](docs/screenshots/02-conversation-memory.jpg) | A follow-up that uses the pendulum length from an earlier message |
+| [Saved chat history](docs/screenshots/03-saved-chat-history.jpg) | The contextual demo title and its Rename and Delete controls |
+| [Owner sign-in](docs/screenshots/04-owner-sign-in.jpg) | The sign-in screen with blank credentials |
+| [Model selection](docs/screenshots/05-model-selection.jpg) | A new chat with Gemini selected |
+
+![Fieldnote showing a rendered pendulum equation and Markdown table](docs/screenshots/01-working-chat.jpg)
